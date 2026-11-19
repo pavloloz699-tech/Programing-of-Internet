@@ -1,0 +1,662 @@
+FAIL tests/variant1/task10_5_1.test.ts
+  ● Variant 1 / Task 1: Product (Інкапсуляція) › applyDiscount(-10) — некоректний відсоток викидає помилку
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      38 |
+      39 |   test.each([-10, 0, 100, 150])('applyDiscount(%p) — некоректний відсоток викидає помилку', (bad) => {
+    > 40 |     expect(() => product.applyDiscount(bad)).toThrow();
+         |                                              ^
+      41 |     expect(product.price).toBe(1000);
+      42 |   });
+      43 | });
+
+      at tests/variant1/task10_5_1.test.ts:40:46
+
+  ● Variant 1 / Task 1: Product (Інкапсуляція) › applyDiscount(0) — некоректний відсоток викидає помилку
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      38 |
+      39 |   test.each([-10, 0, 100, 150])('applyDiscount(%p) — некоректний відсоток викидає помилку', (bad) => {
+    > 40 |     expect(() => product.applyDiscount(bad)).toThrow();
+         |                                              ^
+      41 |     expect(product.price).toBe(1000);
+      42 |   });
+      43 | });
+
+      at tests/variant1/task10_5_1.test.ts:40:46
+
+  ● Variant 1 / Task 1: Product (Інкапсуляція) › applyDiscount(100) — некоректний відсоток викидає помилку
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      38 |
+      39 |   test.each([-10, 0, 100, 150])('applyDiscount(%p) — некоректний відсоток викидає помилку', (bad) => {
+    > 40 |     expect(() => product.applyDiscount(bad)).toThrow();
+         |                                              ^
+      41 |     expect(product.price).toBe(1000);
+      42 |   });
+      43 | });
+
+      at tests/variant1/task10_5_1.test.ts:40:46
+
+  ● Variant 1 / Task 1: Product (Інкапсуляція) › applyDiscount(150) — некоректний відсоток викидає помилку
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      38 |
+      39 |   test.each([-10, 0, 100, 150])('applyDiscount(%p) — некоректний відсоток викидає помилку', (bad) => {
+    > 40 |     expect(() => product.applyDiscount(bad)).toThrow();
+         |                                              ^
+      41 |     expect(product.price).toBe(1000);
+      42 |   });
+      43 | });
+
+      at tests/variant1/task10_5_1.test.ts:40:46
+
+FAIL tests/variant5/task10_5_4.test.ts
+  ● Variant 5 / Task 4: @Sealed та @Min(1) › @Sealed: Object.isSealed(room) === true
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      11 |
+      12 |   test('@Sealed: Object.isSealed(room) === true', () => {
+    > 13 |     expect(Object.isSealed(room)).toBe(true);
+         |                                   ^
+      14 |   });
+      15 |
+      16 |   test('@Sealed: додавання нової властивості заборонено (strict mode)', () => {
+
+      at Object.<anonymous> (tests/variant5/task10_5_4.test.ts:13:35)
+
+  ● Variant 5 / Task 4: @Sealed та @Min(1) › @Sealed: додавання нової властивості заборонено (strict mode)
+
+    expect(received).toThrow(expected)
+
+    Expected constructor: TypeError
+
+    Received function did not throw
+
+      17 |     expect(() => {
+      18 |       (room as any).extra = 1;
+    > 19 |     }).toThrow(TypeError);
+         |        ^
+      20 |   });
+      21 |
+      22 |   test('@Sealed: існуючі властивості змінювати можна', () => {
+
+      at Object.<anonymous> (tests/variant5/task10_5_4.test.ts:19:8)
+
+  ● Variant 5 / Task 4: @Sealed та @Min(1) › ізоляція: екземпляри не ділять спільний стан
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: 5
+
+      38 |   test('ізоляція: екземпляри не ділять спільний стан', () => {
+      39 |     const other = new BookingRoom(102, 5);
+    > 40 |     expect(room.guests).toBe(2);
+         |                         ^
+      41 |     expect(other.guests).toBe(5);
+      42 |   });
+      43 | });
+
+      at Object.<anonymous> (tests/variant5/task10_5_4.test.ts:40:25)
+
+FAIL tests/variant4/task10_5_3.test.ts
+  ● Variant 4 / Task 3: @ReadOnlyMethod › метод не можна підмінити і через Object.defineProperty
+
+    expect(received).toThrow(expected)
+
+    Expected constructor: TypeError
+
+    Received function did not throw
+
+      27 |     expect(() => {
+      28 |       Object.defineProperty(LibraryService.prototype, 'getLibraryName', { value: () => 'Хак' });
+    > 29 |     }).toThrow(TypeError);
+         |        ^
+      30 |     expect(svc.getLibraryName()).toBe('Центральна бібліотека');
+      31 |   });
+      32 |
+
+      at Object.<anonymous> (tests/variant4/task10_5_3.test.ts:29:8)
+
+FAIL tests/variant5/task10_5_1.test.ts
+  ● Variant 5 / Task 1: HotelRoom › cancelBooking() для вільного номера — помилка
+
+    expect(received).toThrow(expected)
+
+    Expected substring: "Номер 101 не заброньовано"
+
+    Received function did not throw
+
+      40 |
+      41 |   test('cancelBooking() для вільного номера — помилка', () => {
+    > 42 |     expect(() => room.cancelBooking()).toThrow('Номер 101 не заброньовано');
+         |                                        ^
+      43 |   });
+      44 | });
+      45 |
+
+      at Object.<anonymous> (tests/variant5/task10_5_1.test.ts:42:40)
+
+FAIL tests/variant2/task10_5_1.test.ts
+  ● Variant 2 / Task 1: Vehicle › refuel(0) — некоректна кількість викидає помилку
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      37 |
+      38 |   test.each([0, -5])('refuel(%p) — некоректна кількість викидає помилку', (bad) => {
+    > 39 |     expect(() => car.refuel(bad)).toThrow();
+         |                                   ^
+      40 |     expect(car.fuelLevel).toBe(10);
+      41 |   });
+      42 |
+
+      at tests/variant2/task10_5_1.test.ts:39:35
+
+  ● Variant 2 / Task 1: Vehicle › refuel(-5) — некоректна кількість викидає помилку
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      37 |
+      38 |   test.each([0, -5])('refuel(%p) — некоректна кількість викидає помилку', (bad) => {
+    > 39 |     expect(() => car.refuel(bad)).toThrow();
+         |                                   ^
+      40 |     expect(car.fuelLevel).toBe(10);
+      41 |   });
+      42 |
+
+      at tests/variant2/task10_5_1.test.ts:39:35
+
+  ● Variant 2 / Task 1: Vehicle › початковий рівень більший за бак викидає помилку
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      42 |
+      43 |   test('початковий рівень більший за бак викидає помилку', () => {
+    > 44 |     expect(() => new Vehicle('VIN-2', 'Audi', 100)).toThrow();
+         |                                                     ^
+      45 |   });
+      46 | });
+      47 |
+
+      at Object.<anonymous> (tests/variant2/task10_5_1.test.ts:44:53)
+
+FAIL tests/variant3/task10_5_1.test.ts
+  ● Variant 3 / Task 1: Student › addGrade(-5) — некоректна оцінка викидає помилку, GPA не змінюється
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      34 |   test.each([-5, 101])('addGrade(%p) — некоректна оцінка викидає помилку, GPA не змінюється', (bad) => {
+      35 |     s.addGrade(80);
+    > 36 |     expect(() => s.addGrade(bad)).toThrow();
+         |                                   ^
+      37 |     expect(s.gpa).toBe(80);
+      38 |   });
+      39 | });
+
+      at tests/variant3/task10_5_1.test.ts:36:35
+
+  ● Variant 3 / Task 1: Student › addGrade(101) — некоректна оцінка викидає помилку, GPA не змінюється
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      34 |   test.each([-5, 101])('addGrade(%p) — некоректна оцінка викидає помилку, GPA не змінюється', (bad) => {
+      35 |     s.addGrade(80);
+    > 36 |     expect(() => s.addGrade(bad)).toThrow();
+         |                                   ^
+      37 |     expect(s.gpa).toBe(80);
+      38 |   });
+      39 | });
+
+      at tests/variant3/task10_5_1.test.ts:36:35
+
+FAIL tests/variant1/task10_5_4.test.ts
+  ● Variant 1 / Task 4: @Max(1000) › ізоляція: різні екземпляри не ділять спільний стан
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 100
+    Received: 900
+
+      24 |     const a = new StockItem('A', 100);
+      25 |     const b = new StockItem('B', 900);
+    > 26 |     expect(a.quantity).toBe(100);
+         |                        ^
+      27 |     expect(b.quantity).toBe(900);
+      28 |   });
+      29 | });
+
+      at Object.<anonymous> (tests/variant1/task10_5_4.test.ts:26:24)
+
+FAIL tests/variant2/task10_5_4.test.ts
+  ● Variant 2 / Task 4: @Range(0, 200) › ізоляція: різні екземпляри мають власні значення
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 50
+    Received: 150
+
+      16 |     const a = new Car('A', 50);
+      17 |     const b = new Car('B', 150);
+    > 18 |     expect(a.speed).toBe(50);
+         |                     ^
+      19 |     expect(b.speed).toBe(150);
+      20 |   });
+      21 | });
+
+      at Object.<anonymous> (tests/variant2/task10_5_4.test.ts:18:21)
+
+FAIL tests/variant3/task10_5_4.test.ts
+  ● Variant 3 / Task 4: @MinLength › ізоляція: екземпляри не ділять спільний стан
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Андрій"
+    Received: "Богдан"
+
+      25 |     const a = new StudentName('Андрій', 'Мельник');
+      26 |     const b = new StudentName('Богдан', 'Ткач');
+    > 27 |     expect(a.firstName).toBe('Андрій');
+         |                         ^
+      28 |     expect(b.firstName).toBe('Богдан');
+      29 |   });
+      30 | });
+
+      at Object.<anonymous> (tests/variant3/task10_5_4.test.ts:27:25)
+
+FAIL tests/variant4/task10_5_4.test.ts
+  ● Variant 4 / Task 4: @Min(1450) › ізоляція: екземпляри не ділять спільний стан
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1500
+    Received: 2000
+
+      15 |     const a = new BookEdition('A', 1500);
+      16 |     const b = new BookEdition('B', 2000);
+    > 17 |     expect(a.year).toBe(1500);
+         |                    ^
+      18 |     expect(b.year).toBe(2000);
+      19 |   });
+      20 | });
+
+      at Object.<anonymous> (tests/variant4/task10_5_4.test.ts:17:20)
+
+FAIL tests/variant4/task10_5_1.test.ts
+  ● Variant 4 / Task 1: LibraryCard › returnBook при 0 книг — помилка, лічильник не стає від'ємним
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      35 |
+      36 |   test('returnBook при 0 книг — помилка, лічильник не стає від\'ємним', () => {
+    > 37 |     expect(() => card.returnBook()).toThrow();
+         |                                     ^
+      38 |     expect(card.borrowedBooksCount).toBe(0);
+      39 |   });
+      40 | });
+
+      at Object.<anonymous> (tests/variant4/task10_5_1.test.ts:37:37)
+
+
+Summary of all failing tests
+FAIL tests/variant1/task10_5_1.test.ts
+  ● Variant 1 / Task 1: Product (Інкапсуляція) › applyDiscount(-10) — некоректний відсоток викидає помилку
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      38 |
+      39 |   test.each([-10, 0, 100, 150])('applyDiscount(%p) — некоректний відсоток викидає помилку', (bad) => {
+    > 40 |     expect(() => product.applyDiscount(bad)).toThrow();
+         |                                              ^
+      41 |     expect(product.price).toBe(1000);
+      42 |   });
+      43 | });
+
+      at tests/variant1/task10_5_1.test.ts:40:46
+
+  ● Variant 1 / Task 1: Product (Інкапсуляція) › applyDiscount(0) — некоректний відсоток викидає помилку
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      38 |
+      39 |   test.each([-10, 0, 100, 150])('applyDiscount(%p) — некоректний відсоток викидає помилку', (bad) => {
+    > 40 |     expect(() => product.applyDiscount(bad)).toThrow();
+         |                                              ^
+      41 |     expect(product.price).toBe(1000);
+      42 |   });
+      43 | });
+
+      at tests/variant1/task10_5_1.test.ts:40:46
+
+  ● Variant 1 / Task 1: Product (Інкапсуляція) › applyDiscount(100) — некоректний відсоток викидає помилку
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      38 |
+      39 |   test.each([-10, 0, 100, 150])('applyDiscount(%p) — некоректний відсоток викидає помилку', (bad) => {
+    > 40 |     expect(() => product.applyDiscount(bad)).toThrow();
+         |                                              ^
+      41 |     expect(product.price).toBe(1000);
+      42 |   });
+      43 | });
+
+      at tests/variant1/task10_5_1.test.ts:40:46
+
+  ● Variant 1 / Task 1: Product (Інкапсуляція) › applyDiscount(150) — некоректний відсоток викидає помилку
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      38 |
+      39 |   test.each([-10, 0, 100, 150])('applyDiscount(%p) — некоректний відсоток викидає помилку', (bad) => {
+    > 40 |     expect(() => product.applyDiscount(bad)).toThrow();
+         |                                              ^
+      41 |     expect(product.price).toBe(1000);
+      42 |   });
+      43 | });
+
+      at tests/variant1/task10_5_1.test.ts:40:46
+
+FAIL tests/variant5/task10_5_4.test.ts
+  ● Variant 5 / Task 4: @Sealed та @Min(1) › @Sealed: Object.isSealed(room) === true
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      11 |
+      12 |   test('@Sealed: Object.isSealed(room) === true', () => {
+    > 13 |     expect(Object.isSealed(room)).toBe(true);
+         |                                   ^
+      14 |   });
+      15 |
+      16 |   test('@Sealed: додавання нової властивості заборонено (strict mode)', () => {
+
+      at Object.<anonymous> (tests/variant5/task10_5_4.test.ts:13:35)
+
+  ● Variant 5 / Task 4: @Sealed та @Min(1) › @Sealed: додавання нової властивості заборонено (strict mode)
+
+    expect(received).toThrow(expected)
+
+    Expected constructor: TypeError
+
+    Received function did not throw
+
+      17 |     expect(() => {
+      18 |       (room as any).extra = 1;
+    > 19 |     }).toThrow(TypeError);
+         |        ^
+      20 |   });
+      21 |
+      22 |   test('@Sealed: існуючі властивості змінювати можна', () => {
+
+      at Object.<anonymous> (tests/variant5/task10_5_4.test.ts:19:8)
+
+  ● Variant 5 / Task 4: @Sealed та @Min(1) › ізоляція: екземпляри не ділять спільний стан
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: 5
+
+      38 |   test('ізоляція: екземпляри не ділять спільний стан', () => {
+      39 |     const other = new BookingRoom(102, 5);
+    > 40 |     expect(room.guests).toBe(2);
+         |                         ^
+      41 |     expect(other.guests).toBe(5);
+      42 |   });
+      43 | });
+
+      at Object.<anonymous> (tests/variant5/task10_5_4.test.ts:40:25)
+
+FAIL tests/variant4/task10_5_3.test.ts
+  ● Variant 4 / Task 3: @ReadOnlyMethod › метод не можна підмінити і через Object.defineProperty
+
+    expect(received).toThrow(expected)
+
+    Expected constructor: TypeError
+
+    Received function did not throw
+
+      27 |     expect(() => {
+      28 |       Object.defineProperty(LibraryService.prototype, 'getLibraryName', { value: () => 'Хак' });
+    > 29 |     }).toThrow(TypeError);
+         |        ^
+      30 |     expect(svc.getLibraryName()).toBe('Центральна бібліотека');
+      31 |   });
+      32 |
+
+      at Object.<anonymous> (tests/variant4/task10_5_3.test.ts:29:8)
+
+FAIL tests/variant5/task10_5_1.test.ts
+  ● Variant 5 / Task 1: HotelRoom › cancelBooking() для вільного номера — помилка
+
+    expect(received).toThrow(expected)
+
+    Expected substring: "Номер 101 не заброньовано"
+
+    Received function did not throw
+
+      40 |
+      41 |   test('cancelBooking() для вільного номера — помилка', () => {
+    > 42 |     expect(() => room.cancelBooking()).toThrow('Номер 101 не заброньовано');
+         |                                        ^
+      43 |   });
+      44 | });
+      45 |
+
+      at Object.<anonymous> (tests/variant5/task10_5_1.test.ts:42:40)
+
+FAIL tests/variant2/task10_5_1.test.ts
+  ● Variant 2 / Task 1: Vehicle › refuel(0) — некоректна кількість викидає помилку
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      37 |
+      38 |   test.each([0, -5])('refuel(%p) — некоректна кількість викидає помилку', (bad) => {
+    > 39 |     expect(() => car.refuel(bad)).toThrow();
+         |                                   ^
+      40 |     expect(car.fuelLevel).toBe(10);
+      41 |   });
+      42 |
+
+      at tests/variant2/task10_5_1.test.ts:39:35
+
+  ● Variant 2 / Task 1: Vehicle › refuel(-5) — некоректна кількість викидає помилку
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      37 |
+      38 |   test.each([0, -5])('refuel(%p) — некоректна кількість викидає помилку', (bad) => {
+    > 39 |     expect(() => car.refuel(bad)).toThrow();
+         |                                   ^
+      40 |     expect(car.fuelLevel).toBe(10);
+      41 |   });
+      42 |
+
+      at tests/variant2/task10_5_1.test.ts:39:35
+
+  ● Variant 2 / Task 1: Vehicle › початковий рівень більший за бак викидає помилку
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      42 |
+      43 |   test('початковий рівень більший за бак викидає помилку', () => {
+    > 44 |     expect(() => new Vehicle('VIN-2', 'Audi', 100)).toThrow();
+         |                                                     ^
+      45 |   });
+      46 | });
+      47 |
+
+      at Object.<anonymous> (tests/variant2/task10_5_1.test.ts:44:53)
+
+FAIL tests/variant3/task10_5_1.test.ts
+  ● Variant 3 / Task 1: Student › addGrade(-5) — некоректна оцінка викидає помилку, GPA не змінюється
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      34 |   test.each([-5, 101])('addGrade(%p) — некоректна оцінка викидає помилку, GPA не змінюється', (bad) => {
+      35 |     s.addGrade(80);
+    > 36 |     expect(() => s.addGrade(bad)).toThrow();
+         |                                   ^
+      37 |     expect(s.gpa).toBe(80);
+      38 |   });
+      39 | });
+
+      at tests/variant3/task10_5_1.test.ts:36:35
+
+  ● Variant 3 / Task 1: Student › addGrade(101) — некоректна оцінка викидає помилку, GPA не змінюється
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      34 |   test.each([-5, 101])('addGrade(%p) — некоректна оцінка викидає помилку, GPA не змінюється', (bad) => {
+      35 |     s.addGrade(80);
+    > 36 |     expect(() => s.addGrade(bad)).toThrow();
+         |                                   ^
+      37 |     expect(s.gpa).toBe(80);
+      38 |   });
+      39 | });
+
+      at tests/variant3/task10_5_1.test.ts:36:35
+
+FAIL tests/variant1/task10_5_4.test.ts
+  ● Variant 1 / Task 4: @Max(1000) › ізоляція: різні екземпляри не ділять спільний стан
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 100
+    Received: 900
+
+      24 |     const a = new StockItem('A', 100);
+      25 |     const b = new StockItem('B', 900);
+    > 26 |     expect(a.quantity).toBe(100);
+         |                        ^
+      27 |     expect(b.quantity).toBe(900);
+      28 |   });
+      29 | });
+
+      at Object.<anonymous> (tests/variant1/task10_5_4.test.ts:26:24)
+
+FAIL tests/variant2/task10_5_4.test.ts
+  ● Variant 2 / Task 4: @Range(0, 200) › ізоляція: різні екземпляри мають власні значення
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 50
+    Received: 150
+
+      16 |     const a = new Car('A', 50);
+      17 |     const b = new Car('B', 150);
+    > 18 |     expect(a.speed).toBe(50);
+         |                     ^
+      19 |     expect(b.speed).toBe(150);
+      20 |   });
+      21 | });
+
+      at Object.<anonymous> (tests/variant2/task10_5_4.test.ts:18:21)
+
+FAIL tests/variant3/task10_5_4.test.ts
+  ● Variant 3 / Task 4: @MinLength › ізоляція: екземпляри не ділять спільний стан
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Андрій"
+    Received: "Богдан"
+
+      25 |     const a = new StudentName('Андрій', 'Мельник');
+      26 |     const b = new StudentName('Богдан', 'Ткач');
+    > 27 |     expect(a.firstName).toBe('Андрій');
+         |                         ^
+      28 |     expect(b.firstName).toBe('Богдан');
+      29 |   });
+      30 | });
+
+      at Object.<anonymous> (tests/variant3/task10_5_4.test.ts:27:25)
+
+FAIL tests/variant4/task10_5_4.test.ts
+  ● Variant 4 / Task 4: @Min(1450) › ізоляція: екземпляри не ділять спільний стан
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1500
+    Received: 2000
+
+      15 |     const a = new BookEdition('A', 1500);
+      16 |     const b = new BookEdition('B', 2000);
+    > 17 |     expect(a.year).toBe(1500);
+         |                    ^
+      18 |     expect(b.year).toBe(2000);
+      19 |   });
+      20 | });
+
+      at Object.<anonymous> (tests/variant4/task10_5_4.test.ts:17:20)
+
+FAIL tests/variant4/task10_5_1.test.ts
+  ● Variant 4 / Task 1: LibraryCard › returnBook при 0 книг — помилка, лічильник не стає від'ємним
+
+    expect(received).toThrow()
+
+    Received function did not throw
+
+      35 |
+      36 |   test('returnBook при 0 книг — помилка, лічильник не стає від\'ємним', () => {
+    > 37 |     expect(() => card.returnBook()).toThrow();
+         |                                     ^
+      38 |     expect(card.borrowedBooksCount).toBe(0);
+      39 |   });
+      40 | });
+
+      at Object.<anonymous> (tests/variant4/task10_5_1.test.ts:37:37)
+
+
+Test Suites: 11 failed, 13 passed, 24 total
+Tests:       19 failed, 101 passed, 120 total
+Snapshots:   0 total
+Time:        3.448 s, estimated 5 s
+Ran all test suites.
