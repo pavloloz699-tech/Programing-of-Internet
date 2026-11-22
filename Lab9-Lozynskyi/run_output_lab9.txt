@@ -1,0 +1,38 @@
+$ node -v
+v22.23.4
+$ npm -v
+10.9.9
+$ npx tsc -v
+Version 5.9.3
+
+$ node dist/task9_1.js
+Студент: Олексій, Вік: 20
+Активний студент: true
+Середній бал: 88.00
+
+$ node dist/task9_2.js
+Доступні товари у вашому бюджеті: [
+  { id: 2, title: 'Мишка', price: 650, isAvailable: true },
+  {
+    id: 4,
+    title: 'Монітор',
+    price: 7500,
+    isAvailable: true,
+    category: 'Електроніка'
+  }
+]
+
+$ node dist/task9_3.js
+Замовлення #ORD-9921 змінило статус на: PROCESSING
+Замовлення #ORD-9921 змінило статус на: SHIPPED
+
+$ node dist/task9_4.js
+[Storage] Елемент з ID=101 успішно додано.
+[Storage] Елемент з ID=102 успішно додано.
+Знайдений користувач: { id: 101, name: 'Олена', email: 'olena@example.com' }
+[Storage] Елемент з ID=theme успішно додано.
+[Storage] Елемент з ID=lang успішно додано.
+Всі налаштування: [
+  { id: 'theme', key: 'darkMode', value: true },
+  { id: 'lang', key: 'language', value: 'uk-UA' }
+]

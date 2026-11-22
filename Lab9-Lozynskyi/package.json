@@ -1,0 +1,13 @@
+{
+  "name": "lab9_ts_lastname",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "~5.9"
+  }
+}

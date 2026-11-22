@@ -1,0 +1,72 @@
+$ node dist/variant1/task10_5_1.js
+Ціна Ноутбук після знижки: 25200
+
+$ node dist/variant1/task10_5_2.js
+Доставка: Кур'єр | Вартість: 170 UAH | Термін: 1 дн.
+Доставка: Пошта | Вартість: 75 UAH | Термін: 5 дн.
+
+$ node dist/variant1/task10_5_3.js
+[LogResult] Метод 'calculateOrderTotal' викликано о 2026-11-15T20:04:19.338Z. Результат: 800
+
+$ node dist/variant1/task10_5_4.js
+На складі: Мишка — 500 шт.
+
+$ node dist/variant2/task10_5_1.js
+Рівень пального Volkswagen: 40 л
+
+$ node dist/variant2/task10_5_2.js
+Вантажний рейс: 300 км, час 5.00 год, пальне 105.00 л
+Пасажирський рейс: 180 км, час 2.00 год, пальне 14.40 л
+
+$ node dist/variant2/task10_5_3.js
+[CatchError] Помилка у методі 'failingMethod': Щось пішло не так
+Програма продовжує виконання. 2 + 3 = 5
+
+$ node dist/variant2/task10_5_4.js
+Škoda: 120 км/год
+
+$ node dist/variant3/task10_5_1.js
+Іваненко Іван: GPA = 85
+
+$ node dist/variant3/task10_5_2.js
+Іспит: Алгоритми -> підсумок: 85.0
+Курсова робота: Веб-застосунок -> підсумок: 86.0
+
+$ node dist/variant3/task10_5_3.js
+[LOG] Метод 'calculateStreamRating' виконано за 0.058 мс
+Рейтинг потоку: 86.25
+
+$ node dist/variant3/task10_5_4.js
+Студент: Олег Бойко
+
+$ node dist/variant4/task10_5_1.js
+Книг на руках у Оксана: 1
+
+$ node dist/variant4/task10_5_2.js
+Книга 'Кобзар', автор: Т. Шевченко, 320 стор. — оренда за 7 днів: 21 UAH
+Журнал 'Wired', випуск №42 — оренда за 7 днів: 10.5 UAH
+
+$ node dist/variant4/task10_5_3.js
+Центральна бібліотека
+Отримано виключення: Cannot assign to read only property 'getLibraryName' of object '#<LibraryService>'
+Центральна бібліотека
+
+$ node dist/variant4/task10_5_4.js
+Кобзар, 1840
+
+$ node dist/variant5/task10_5_1.js
+Номер 101 (Люкс) заброньовано: true
+
+$ node dist/variant5/task10_5_2.js
+Прибирання (2 год): 400 UAH
+Харчування (2 гост., 3 діб): 2100 UAH
+Загальний рахунок: 2500 UAH
+
+$ node dist/variant5/task10_5_3.js
+[УВАГА] Метод застарів: використовуйте reserveRoom()
+Номер 101 зарезервовано (старий API)
+
+$ node dist/variant5/task10_5_4.js
+[SEALED] Клас BookingRoom запечатано.
+Номер 101: гостей 2
+
