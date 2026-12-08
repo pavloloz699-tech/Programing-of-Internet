@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лабораторна робота 8 - JavaScript-анімації</title>
+<style>
+  :root {
+    --blue: #2678ff;
+    --cyan: #22d3ee;
+    --ink: #10233f;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: var(--ink);
+    background: #eef4fb;
+  }
+  h1 {
+    margin: 0;
+    padding: 22px 20px;
+    text-align: center;
+    color: white;
+    background: linear-gradient(120deg, #10233f, #2678ff);
+  }
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+  fieldset {
+    margin-bottom: 24px;
+    border: 1px solid #b7c7dc;
+    border-radius: 12px;
+    background: white;
+  }
+  legend { padding: 0 8px; font-weight: bold; }
+
+  .examples {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .example {
+    min-height: 170px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #f7f9fc;
+  }
+  .example h3 { margin: 0 0 10px; font-size: 16px; }
+  button {
+    border: 0;
+    border-radius: 7px;
+    padding: 9px 15px;
+    font-weight: bold;
+    color: white;
+    background: #2678ff;
+    cursor: pointer;
+  }
+
+  .interval-track {
+    position: relative;
+    height: 40px;
+    margin-top: 14px;
+  }
+  #interval-dot {
+    position: absolute;
+    left: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #ff7a59;
+  }
+
+  #timeout-message {
+    margin-top: 18px;
+    min-height: 24px;
+    font-weight: bold;
+  }
+
+  .raf-track {
+    position: relative;
+    height: 58px;
+    overflow: hidden;
+  }
+  #raf-box {
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 42px;
+    height: 42px;
+    border-radius: 6px;
+    background: #8157d8;
+  }
+
+  .css-box {
+    width: 55px;
+    height: 55px;
+    margin: 20px auto;
+    border-radius: 12px;
+    background: #22b573;
+    animation: cssDemo 2.4s ease-in-out infinite alternate;
+  }
+  @keyframes cssDemo {
+    from { transform: translateX(-70px) rotate(0) scale(.7); background: #22b573; }
+    to   { transform: translateX(70px) rotate(180deg) scale(1.15); background: #22d3ee; }
+  }
+
+  .logo-card {
+    overflow: hidden;
+  }
+  .logo-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  #toggle-logo {
+    min-width: 150px;
+  }
+  #logo-status {
+    color: #5a6780;
+  }
+  #logo-stage {
+    position: relative;
+    height: 520px;
+    margin-top: 14px;
+    overflow: hidden;
+    border-radius: 10px;
+    background:
+      radial-gradient(circle at 50% 43%, rgba(38, 120, 255, .20), transparent 28%),
+      linear-gradient(145deg, #09172b, #163e70);
+    cursor: pointer;
+  }
+  #logo-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: .25;
+    background-image:
+      linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .orbit {
+    position: absolute;
+    left: 50%;
+    top: 43%;
+    width: 330px;
+    height: 330px;
+    margin: -165px 0 0 -165px;
+    border: 1px solid rgba(87, 198, 255, .32);
+    border-radius: 50%;
+  }
+  .orbit.two {
+    width: 260px;
+    height: 260px;
+    margin: -130px 0 0 -130px;
+    border-style: dashed;
+  }
+  .logo-node {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    left: calc(50% - 11px);
+    top: calc(50% - 11px);
+    border: 3px solid #9eeaff;
+    border-radius: 50%;
+    background: #2678ff;
+    box-shadow: 0 0 18px #22d3ee;
+  }
+  .logo-node.small {
+    width: 14px;
+    height: 14px;
+    left: calc(50% - 7px);
+    top: calc(50% - 7px);
+    border-width: 2px;
+    background: #ffb547;
+  }
+
+  .core {
+    position: absolute;
+    left: 50%;
+    top: 43%;
+    width: 180px;
+    height: 180px;
+    margin: -90px 0 0 -90px;
+    display: grid;
+    place-items: center;
+    border: 3px solid #7fe7ff;
+    border-radius: 38px;
+    color: white;
+    font-size: 54px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, #2678ff, #6c46c9);
+    box-shadow: 0 0 45px rgba(34, 211, 238, .55);
+    transform: rotate(45deg);
+  }
+  .core span { transform: rotate(-45deg); }
+
+  .bracket {
+    position: absolute;
+    left: calc(50% - 150px);
+    top: calc(43% - 40px);
+    color: #9eeaff;
+    font: 900 76px/1 monospace;
+  }
+  .bracket.right {
+    left: auto;
+    right: calc(50% - 150px);
+  }
+
+  .title-wrap {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    bottom: 55px;
+    text-align: center;
+  }
+  #logo-title {
+    min-height: 50px;
+    color: white;
+    font-size: clamp(27px, 4vw, 48px);
+    font-weight: 900;
+    letter-spacing: 1px;
+  }
+  #logo-subtitle {
+    min-height: 24px;
+    color: #9eeaff;
+    font-size: 18px;
+  }
+  .char {
+    display: inline-block;
+  }
+
+  .particle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ffcc66;
+    box-shadow: 0 0 10px #ffb547;
+  }
+  .burst-line {
+    position: absolute;
+    height: 3px;
+    border-radius: 3px;
+    transform-origin: left center;
+    background: linear-gradient(90deg, #22d3ee, transparent);
+  }
+
+  @media (max-width: 700px) {
+    .examples { grid-template-columns: 1fr; }
+    #logo-stage { height: 470px; }
+    .orbit { width: 270px; height: 270px; margin: -135px 0 0 -135px; }
+  }
+</style>
+</head>
+<body>
+<h1>Лабораторна робота 8. JavaScript-анімації</h1>
+
+<main>
+  <fieldset>
+    <legend>Завдання 1. Приклади створення анімацій</legend>
+    <div class="examples">
+      <div class="example">
+        <h3>1. setInterval — рух і зворотній напрямок</h3>
+        <button type="button" id="interval-start">Запустити</button>
+        <div class="interval-track"><div id="interval-dot"></div></div>
+      </div>
+
+      <div class="example">
+        <h3>2. setTimeout — затримана поява тексту</h3>
+        <button type="button" id="timeout-start">Показати через 1 секунду</button>
+        <div id="timeout-message"></div>
+      </div>
+
+      <div class="example">
+        <h3>3. requestAnimationFrame — плавний рух</h3>
+        <button type="button" id="raf-start">Запустити об'єкт</button>
+        <div class="raf-track"><div id="raf-box"></div></div>
+      </div>
+
+      <div class="example">
+        <h3>4. CSS @keyframes — одночасна зміна розміру і властивостей</h3>
+        <div class="css-box"></div>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class="logo-card">
+    <legend>Завдання 2. Анімований логотип спеціальності ІПЗ</legend>
+    <div class="logo-toolbar">
+      <button type="button" id="toggle-logo">Запустити анімацію</button>
+      <div id="logo-status">Стан: зупинено</div>
+    </div>
+
+    <div id="logo-stage" title="Клік лівою кнопкою миші — запустити або призупинити">
+      <div class="orbit" id="orbit-one"></div>
+      <div class="orbit two" id="orbit-two"></div>
+      <div class="logo-node" id="node-one"></div>
+      <div class="logo-node small" id="node-two"></div>
+      <div class="bracket" id="bracket-left">{</div>
+      <div class="core" id="core"><span>ІПЗ</span></div>
+      <div class="bracket right" id="bracket-right">}</div>
+      <div class="title-wrap">
+        <div id="logo-title"></div>
+        <div id="logo-subtitle"></div>
+      </div>
+    </div>
+  </fieldset>
+</main>
+
+<script>
+/* Завдання 1.1: setInterval */
+const intervalDot = document.getElementById("interval-dot");
+let intervalId = null;
+let intervalX = 0;
+let intervalDirection = 1;
+
+document.getElementById("interval-start").addEventListener("click", function () {
+  if (intervalId) {
+    clearInterval(intervalId);
+    intervalId = null;
+    this.textContent = "Продовжити";
+    return;
+  }
+
+  this.textContent = "Пауза";
+  intervalId = setInterval(function () {
+    intervalX += 5 * intervalDirection;
+    if (intervalX >= 250 || intervalX <= 0) intervalDirection *= -1;
+    intervalDot.style.transform =
+      "translateX(" + intervalX + "px) scale(" + (0.75 + (intervalX % 100) / 200) + ")";
+  }, 30);
+});
+
+/* Завдання 1.2: setTimeout */
+document.getElementById("timeout-start").addEventListener("click", function () {
+  const message = document.getElementById("timeout-message");
+  message.textContent = "";
+  setTimeout(function () {
+    message.textContent = "Анімація запущена через setTimeout()!";
+  }, 1000);
+});
+
+/* Завдання 1.3: requestAnimationFrame */
+const rafBox = document.getElementById("raf-box");
+let rafId = null;
+let rafRunning = false;
+let rafX = 0;
+let rafDirection = 1;
+
+function rafStep() {
+  rafX += 2.2 * rafDirection;
+  if (rafX >= 410 || rafX <= 0) rafDirection *= -1;
+  rafBox.style.transform =
+    "translateX(" + rafX + "px) scale(" + (1 + Math.abs(Math.sin(rafX / 45)) * .35) + ")";
+  rafId = requestAnimationFrame(rafStep);
+}
+
+document.getElementById("raf-start").addEventListener("click", function () {
+  if (rafRunning) {
+    cancelAnimationFrame(rafId);
+    rafRunning = false;
+    this.textContent = "Продовжити";
+  } else {
+    rafRunning = true;
+    this.textContent = "Пауза";
+    rafId = requestAnimationFrame(rafStep);
+  }
+});
+
+/* Завдання 2: повний анімований логотип */
+const stage = document.getElementById("logo-stage");
+const toggleLogo = document.getElementById("toggle-logo");
+const status = document.getElementById("logo-status");
+const core = document.getElementById("core");
+const bracketLeft = document.getElementById("bracket-left");
+const bracketRight = document.getElementById("bracket-right");
+const nodeOne = document.getElementById("node-one");
+const nodeTwo = document.getElementById("node-two");
+const orbitOne = document.getElementById("orbit-one");
+const orbitTwo = document.getElementById("orbit-two");
+const titleElement = document.getElementById("logo-title");
+const subtitleElement = document.getElementById("logo-subtitle");
+
+const titleText = "ІНЖЕНЕРІЯ ПРОГРАМНОГО ЗАБЕЗПЕЧЕННЯ";
+const subtitleText = "Code  •  Create  •  Innovate";
+
+function splitText(element, text) {
+  element.textContent = "";
+  for (let i = 0; i < text.length; i++) {
+    const span = document.createElement("span");
+    span.className = "char";
+    span.textContent = text[i] === " " ? "\u00A0" : text[i];
+    element.appendChild(span);
+  }
+}
+
+splitText(titleElement, titleText);
+splitText(subtitleElement, subtitleText);
+
+for (let i = 0; i < 10; i++) {
+  const particle = document.createElement("div");
+  particle.className = "particle";
+  stage.appendChild(particle);
+}
+
+for (let i = 0; i < 8; i++) {
+  const line = document.createElement("div");
+  line.className = "burst-line";
+  stage.appendChild(line);
+}
+
+let logoRunning = false;
+let logoElapsed = 0;
+let logoPreviousTime = 0;
+const cycleDuration = 12000;
+
+function toggleLogoAnimation(event) {
+  if (event) event.stopPropagation();
+  logoRunning = !logoRunning;
+  logoPreviousTime = performance.now();
+  toggleLogo.textContent = logoRunning ? "Зупинити анімацію" : "Продовжити анімацію";
+  status.textContent = logoRunning ? "Стан: анімація триває" : "Стан: зупинено";
+}
+
+toggleLogo.addEventListener("click", toggleLogoAnimation);
+stage.addEventListener("click", toggleLogoAnimation);
+
+function logoFrame(now) {
+  if (logoRunning) {
+    if (!logoPreviousTime) logoPreviousTime = now;
+    logoElapsed += now - logoPreviousTime;
+  }
+  logoPreviousTime = now;
+
+  const t = logoElapsed;
+  const phase = (t % cycleDuration) / cycleDuration;
+  const angle = phase * Math.PI * 6;
+  const stageRect = stage.getBoundingClientRect();
+  const centerX = stageRect.width / 2;
+  const centerY = stageRect.height * .43;
+
+  const nodeRadius = stageRect.width < 700 ? 135 : 165;
+  nodeOne.style.transform =
+    "translate(" + (Math.cos(angle) * nodeRadius) + "px," +
+    (Math.sin(angle) * nodeRadius) + "px) scale(" + (1 + Math.sin(angle * 2) * .28) + ")";
+
+  const smallRadius = stageRect.width < 700 ? 105 : 130;
+  nodeTwo.style.transform =
+    "translate(" + (Math.cos(-angle * 1.55) * smallRadius) + "px," +
+    (Math.sin(-angle * 1.55) * smallRadius) + "px)";
+
+  orbitOne.style.transform = "rotate(" + (phase * 360) + "deg) scale(" +
+    (0.94 + Math.sin(phase * Math.PI * 4) * .06) + ")";
+  orbitTwo.style.transform = "rotate(" + (-phase * 540) + "deg)";
+
+  core.style.transform =
+    "rotate(" + (45 + Math.sin(phase * Math.PI * 4) * 12) + "deg) " +
+    "scale(" + (0.82 + Math.sin(phase * Math.PI * 2) * .12 + .10) + ")";
+  core.style.background =
+    "linear-gradient(" + (135 + phase * 360) + "deg, #2678ff, #6c46c9)";
+
+  bracketLeft.style.transform =
+    "translateX(" + (-35 + phase * 70) + "px) scale(" +
+    (.75 + Math.sin(phase * Math.PI * 4) * .15) + ")";
+  bracketRight.style.transform =
+    "translateX(" + (35 - phase * 70) + "px) scale(" +
+    (.75 + Math.sin(phase * Math.PI * 4 + Math.PI) * .15) + ")";
+
+  const titleChars = titleElement.querySelectorAll(".char");
+  const visibleTitle = Math.floor(phase * (titleChars.length + 12));
+  titleChars.forEach(function (char, index) {
+    const visible = index < visibleTitle;
+    char.style.opacity = visible ? "1" : "0";
+    char.style.transform = visible ? "translateY(0) rotate(0)" : "translateY(16px) rotate(8deg)";
+  });
+
+  const subtitleChars = subtitleElement.querySelectorAll(".char");
+  let subtitleVisible = subtitleChars.length;
+  if (phase > .72) subtitleVisible = Math.max(0, Math.floor((1 - phase) / .28 * subtitleChars.length));
+  subtitleChars.forEach(function (char, index) {
+    const visible = index < subtitleVisible;
+    char.style.opacity = visible ? "1" : "0";
+  });
+
+  const particles = stage.querySelectorAll(".particle");
+  particles.forEach(function (particle, index) {
+    const particlePhase = (phase * 1.4 + index / particles.length) % 1;
+    const radius = 70 + particlePhase * 220;
+    const particleAngle = angle + index * 2.399;
+    const size = 5 + (index % 3) * 3;
+    particle.style.width = size + "px";
+    particle.style.height = size + "px";
+    particle.style.left = (centerX + Math.cos(particleAngle) * radius - size / 2) + "px";
+    particle.style.top = (centerY + Math.sin(particleAngle) * radius * .55 - size / 2) + "px";
+    particle.style.opacity = String(.15 + particlePhase * .85);
+  });
+
+  const lines = stage.querySelectorAll(".burst-line");
+  lines.forEach(function (line, index) {
+    const burstAngle = index / lines.length * Math.PI * 2 + phase * Math.PI;
+    const burstRadius = 155 + Math.sin(phase * Math.PI * 8 + index) * 25;
+    line.style.left = (centerX + Math.cos(burstAngle) * 30) + "px";
+    line.style.top = (centerY + Math.sin(burstAngle) * 30) + "px";
+    line.style.width = burstRadius + "px";
+    line.style.transform = "rotate(" + burstAngle + "rad) scaleX(" +
+      (phase < .55 ? phase / .55 : (1 - phase) / .45) + ")";
+  });
+
+  requestAnimationFrame(logoFrame);
+}
+
+requestAnimationFrame(logoFrame);
+</script>
+</body>
+</html>
